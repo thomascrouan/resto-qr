@@ -1,19 +1,21 @@
 name: resto-qr
 
 services:
-  dev:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    command: sleep infinity
+  app:
+    build: .
+    container_name: resto-qr
+    tty: true # keeps the container alive: it is a toolbox, commands are run with `docker exec`
     volumes:
-      - ..:/workspace:cached
-      - claude-config:/home/node/.claude
-      - gh-config:/home/node/.config/gh
+      - .:/app
+      # Linux node_modules stay in the container, never mixed with the host's
+      - node-modules:/app/node_modules
     environment:
-      CLAUDE_CONFIG_DIR: /home/node/.claude
       DATABASE_URL: postgresql://resto:resto@db:5432/resto
       REDIS_URL: redis://redis:6379
+    ports:
+      - "3000:3000" # client
+      - "3001:3001" # staff
+      - "4000:4000" # api
     depends_on:
       db:
         condition: service_healthy
@@ -22,10 +24,13 @@ services:
 
   db:
     image: postgres:17
+    container_name: resto-qr-db
     environment:
       POSTGRES_USER: resto
       POSTGRES_PASSWORD: resto
       POSTGRES_DB: resto
+    ports:
+      - "5433:5432" # 5433 on the host to avoid clashing with a local Postgres
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -36,8 +41,8 @@ services:
 
   redis:
     image: redis:7
+    container_name: resto-qr-redis
 
 volumes:
   pgdata:
-  claude-config:
-  gh-config:
+  node-modules:
