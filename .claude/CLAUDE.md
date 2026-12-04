@@ -62,3 +62,4 @@ pnpm --filter api prisma migrate dev
 - Branches : toujours partir de `develop` à jour. Nommage `feat/<n°>-<sujet>`, `fix/…`, `chore/…`, `docs/…`.
 - Les PR de ticket visent `develop` (fusion en squash). Seule `develop` est fusionnée dans `main`, pour une version (merge commit + tag).
 - Ne jamais pousser directement sur `develop` ni sur `main`.
+- Un hook Git (`.githooks/pre-push`) bloque ces push. Ne jamais le contourner avec `--no-verify`.
