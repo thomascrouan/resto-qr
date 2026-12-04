@@ -56,3 +56,4 @@ pnpm --filter api prisma migrate dev   # appliquer les migrations
 - Ajouter ou mettre à jour les tests avec chaque fonctionnalité métier.
 - Commits au format Conventional Commits (`feat:`, `fix:`, `chore:`…).
 - Si une décision n'est pas couverte par le contexte, poser la question plutôt que de deviner, et noter la décision dans `@../docs/CONTEXTE_PROJET.md`.
+- Une vérification CI (`source-branch`) met en échec toute PR vers `main` qui ne vient pas de `develop`.
