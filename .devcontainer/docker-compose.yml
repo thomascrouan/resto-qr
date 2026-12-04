@@ -1,0 +1,43 @@
+name: resto-qr
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sleep infinity
+    volumes:
+      - ..:/workspace:cached
+      - claude-config:/home/node/.claude
+      - gh-config:/home/node/.config/gh
+    environment:
+      CLAUDE_CONFIG_DIR: /home/node/.claude
+      DATABASE_URL: postgresql://resto:resto@db:5432/resto
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: resto
+      POSTGRES_PASSWORD: resto
+      POSTGRES_DB: resto
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resto"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+
+volumes:
+  pgdata:
+  claude-config:
+  gh-config:

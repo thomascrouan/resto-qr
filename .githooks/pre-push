@@ -1,0 +1,11 @@
+#!/bin/sh
+# Bloque les push directs sur main et develop : passer par une branche et une PR.
+while read local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/develop)
+      echo "Push direct sur ${remote_ref#refs/heads/} interdit : créez une branche et ouvrez une PR."
+      exit 1
+      ;;
+  esac
+done
+exit 0
