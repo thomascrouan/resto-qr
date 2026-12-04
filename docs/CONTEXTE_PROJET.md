@@ -12,6 +12,7 @@
 | 4 déc. 2026 | Dépôt nommé `resto-qr` ; nom commercial à définir. |
 | 4 déc. 2026 | Validation des commandes par le serveur : réglage par restaurant (`AUTO` / `STAFF_APPROVAL`, défaut `STAFF_APPROVAL`), voir §2.5. |
 | 4 déc. 2026 | Fronts en React + Vite (pas de Next.js). |
+| 4 déc. 2026 | Environnement de dev : fichiers édités sur la machine hôte, commandes lancées dans le conteneur `resto-qr` (`docker-compose.yml` et `Dockerfile` à la racine) ; git, gh et Claude Code restent sur l'hôte. Le dev container VS Code est facultatif. |
 | 4 déc. 2026 | Deux modes caisse : autonome (MVP) et connecté via HubRise (après le MVP), voir §5.5. |
 
 ---
@@ -186,9 +187,7 @@ resto-qr/
 ├── .claude/
 │   └── CLAUDE.md          → instructions pour Claude Code (importe docs/CONTEXTE_PROJET.md)
 ├── .devcontainer/
-│   ├── devcontainer.json  → configuration du conteneur de dev (VS Code)
-│   ├── Dockerfile         → outils : Node, pnpm, psql (+ Claude Code et gh via les features)
-│   └── docker-compose.yml → conteneur de dev + PostgreSQL + Redis
+│   └── devcontainer.json  → ouverture du conteneur dans VS Code (facultatif)
 ├── .github/
 │   ├── workflows/         → CI GitHub Actions
 │   └── ISSUE_TEMPLATE/    → modèles de tickets (+ pull_request_template.md)
@@ -200,6 +199,8 @@ resto-qr/
 │   └── shared/            → types, schémas Zod, constantes (statuts, allergènes, événements WS)
 ├── docs/
 │   └── CONTEXTE_PROJET.md → document de référence du projet
+├── Dockerfile             → image de dev : Node, pnpm, psql
+├── docker-compose.yml     → conteneur `resto-qr` + PostgreSQL + Redis (`docker compose up -d`)
 ├── .env.example           → variables d'environnement à copier en .env (sans secrets)
 ├── package.json
 ├── pnpm-workspace.yaml

@@ -21,7 +21,16 @@ Exigence forte : le service doit continuer malgré une mauvaise connexion.
 
 ## Environnement
 
-Tout tourne dans le dev container (`.devcontainer/`) : Node, pnpm, Claude Code, gh, PostgreSQL, Redis.
+Les fichiers sont édités sur la machine hôte ; les commandes (pnpm, prisma…) tournent dans le conteneur Docker `resto-qr` (`docker-compose.yml` + `Dockerfile` à la racine : Node, pnpm, psql), à côté de PostgreSQL et Redis. Le repo est monté dans `/app`.
+
+```bash
+docker compose up -d --build   # démarrer app + db + redis
+docker exec -it resto-qr bash  # shell dans le conteneur, toutes les commandes pnpm se lancent ici
+docker compose stop            # arrêter (données conservées dans le volume pgdata)
+```
+
+Git, gh et Claude Code s'utilisent sur la machine hôte. Depuis l'hôte, Postgres est joignable sur `localhost:5433`.
+Les serveurs de dev doivent écouter sur `0.0.0.0` pour être accessibles depuis l'hôte.
 Dans le conteneur, la base est sur `db:5432` et Redis sur `redis:6379` (variables `DATABASE_URL` et `REDIS_URL` déjà définies).
 Toute nouvelle dépendance système passe par le Dockerfile, dans une PR.
 
