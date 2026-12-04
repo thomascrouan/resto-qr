@@ -19,19 +19,22 @@ Exigence forte : le service doit continuer malgré une mauvaise connexion.
 - Tests : Vitest, Supertest, Playwright
 - Local : Docker Compose (PostgreSQL + Redis)
 
+## Environnement
+
+Tout tourne dans le dev container (`.devcontainer/`) : Node, pnpm, Claude Code, gh, PostgreSQL, Redis.
+Dans le conteneur, la base est sur `db:5432` et Redis sur `redis:6379` (variables `DATABASE_URL` et `REDIS_URL` déjà définies).
+Toute nouvelle dépendance système passe par le Dockerfile, dans une PR.
+
 ## Commandes
 
 ```bash
-pnpm install              # installer les dépendances
-docker compose up -d      # lancer PostgreSQL + Redis
-pnpm dev                  # lancer les 3 apps (client :3000, staff :3001, api :4000)
-pnpm build                # builder tout le monorepo
-pnpm lint                 # linter
-pnpm test                 # tests
-pnpm --filter api prisma migrate dev   # appliquer les migrations
+pnpm install
+pnpm dev                  # client :3000, staff :3001, api :4000
+pnpm build
+pnpm lint
+pnpm test
+pnpm --filter api prisma migrate dev
 ```
-
-(À mettre à jour dès que le socle est en place.)
 
 ## Règles à toujours respecter
 
@@ -56,3 +59,6 @@ pnpm --filter api prisma migrate dev   # appliquer les migrations
 - Ajouter ou mettre à jour les tests avec chaque fonctionnalité métier.
 - Commits au format Conventional Commits (`feat:`, `fix:`, `chore:`…).
 - Si une décision n'est pas couverte par le contexte, poser la question plutôt que de deviner, et noter la décision dans `@../docs/CONTEXTE_PROJET.md`.
+- Branches : toujours partir de `develop` à jour. Nommage `feat/<n°>-<sujet>`, `fix/…`, `chore/…`, `docs/…`.
+- Les PR de ticket visent `develop` (fusion en squash). Seule `develop` est fusionnée dans `main`, pour une version (merge commit + tag).
+- Ne jamais pousser directement sur `develop` ni sur `main`.
