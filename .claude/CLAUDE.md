@@ -63,3 +63,4 @@ pnpm --filter api prisma migrate dev
 - Les PR de ticket visent `develop` (fusion en squash). Seule `develop` est fusionnée dans `main`, pour une version (merge commit + tag).
 - Ne jamais pousser directement sur `develop` ni sur `main`.
 - Un hook Git (`.githooks/pre-push`) bloque ces push. Ne jamais le contourner avec `--no-verify`.
+- Une vérification CI (`source-branch`) met en échec toute PR vers `main` qui ne vient pas de `develop`.

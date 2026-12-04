@@ -1,0 +1,18 @@
+name: main-source-branch
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  source-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only develop can be merged into main
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REF" != "develop" ]; then
+            echo "Seule la branche develop peut être fusionnée dans main (reçu : $HEAD_REF)."
+            exit 1
+          fi
