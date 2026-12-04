@@ -12,6 +12,8 @@ services:
     environment:
       DATABASE_URL: postgresql://resto:resto@db:5432/resto
       REDIS_URL: redis://redis:6379
+      # pnpm store on the same volume as node_modules (hard links work, nothing lands in the repo)
+      npm_config_store_dir: /app/node_modules/.pnpm-store
     ports:
       - "3000:3000" # client
       - "3001:3001" # staff
